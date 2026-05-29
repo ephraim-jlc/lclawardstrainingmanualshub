@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe — Training Support Materials | LCL Awards</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    color: #222;
+  }
+
+  /* ── WIREFRAME TOKENS ── */
+  :root {
+    --border: #aaa;
+    --box-bg: #e4e4e4;
+    --box-dark: #ccc;
+    --box-mid: #d8d8d8;
+    --box-light: #ebebeb;
+    --box-white: #fff;
+    --label-color: #666;
+    --heading-color: #111;
+    --text-color: #444;
+    --placeholder-bg: #d0d0d0;
+  }
+
+  /* ── WIREFRAME ANNOTATION LABEL ── */
+  .wf-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--label-color);
+    border: 1px dashed var(--border);
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    margin-bottom: 0.6rem;
+    background: #fff;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--box-dark);
+    border-bottom: 2px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    font-size: 0.8rem;
+    color: var(--label-color);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--box-dark);
+    border-bottom: 2px solid var(--border);
+    padding: 3.5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: 'HERO BACKGROUND IMAGE / TECHNICAL TEXTURE PLACEHOLDER';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: rgba(0,0,0,0.12);
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 14px,
+      rgba(0,0,0,0.03) 14px,
+      rgba(0,0,0,0.03) 28px
+    );
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+  }
+  .wf-badge {
+    display: inline-block;
+    background: var(--box-light);
+    border: 1px solid var(--border);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--label-color);
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+  .hero-title {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--heading-color);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 1.75rem;
+  }
+  .wf-ctas { display: flex; gap: 0.75rem; }
+  .wf-btn-primary {
+    background: var(--box-mid);
+    border: 2px solid #888;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    padding: 0.7rem 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .wf-btn-secondary {
+    background: var(--box-white);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--label-color);
+    padding: 0.7rem 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* ── SHARED TEXT STYLES ── */
+  .section-label-wf {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--label-color);
+    margin-bottom: 0.5rem;
+  }
+  h2.wf-h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--heading-color);
+    margin-bottom: 0.75rem;
+    line-height: 1.1;
+  }
+  .wf-body {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    line-height: 1.7;
+    margin-bottom: 0.85rem;
+  }
+  .section-lead-wf {
+    font-size: 0.88rem;
+    color: var(--text-color);
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .wf-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 4rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section--alt { background: var(--box-white); }
+  .section--mid { background: var(--box-mid); }
+
+  /* ── ICON STRIP ── */
+  .icon-strip {
+    background: var(--box-light);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.25rem 2rem;
+  }
+  .icon-strip-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    text-align: center;
+  }
+  .icon-placeholder {
+    width: 48px; height: 48px;
+    background: var(--placeholder-bg);
+    border: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--label-color);
+    flex-shrink: 0;
+  }
+  .icon-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    line-height: 1.3;
+  }
+
+  /* ── MANUAL CARD CAROUSEL ── */
+  .carousel-annotation {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--label-color);
+    border: 1px dashed var(--border);
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    margin-bottom: 1.25rem;
+    background: #fff;
+  }
+  .carousel-outer {
+    position: relative;
+  }
+  .carousel-viewport {
+    overflow: hidden;
+  }
+  .carousel-track {
+    display: flex;
+    gap: 1.25rem;
+    transition: transform 0.35s ease;
+    cursor: grab;
+    user-select: none;
+  }
+  .carousel-track:active { cursor: grabbing; }
+  .manual-card {
+    flex: 0 0 calc(33.333% - 0.85rem);
+    background: var(--box-white);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .manual-card-img {
+    background: var(--placeholder-bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--label-color);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    aspect-ratio: 3 / 4;
+  }
+  .manual-card-img::before {
+    content: '';
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    background: var(--box-light);
+    display: block;
+    flex-shrink: 0;
+  }
+  .manual-card-body {
+    padding: 1.25rem 1.4rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .manual-card-title {
+    font-size: 0.92rem;
+    font-weight: 900;
+    color: var(--heading-color);
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+  }
+  .manual-card-desc {
+    font-size: 0.78rem;
+    color: var(--text-color);
+    line-height: 1.65;
+    margin-bottom: 0.85rem;
+    flex: 1;
+  }
+  .wf-tags { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .wf-tag {
+    background: var(--box-light);
+    border: 1px solid var(--border);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--label-color);
+    padding: 0.18rem 0.5rem;
+    letter-spacing: 0.5px;
+  }
+  .manual-card-cta {
+    display: inline-block;
+    background: var(--box-mid);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    padding: 0.5rem 0.9rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    align-self: flex-start;
+    margin-top: auto;
+  }
+  /* Carousel controls */
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+  }
+  .carousel-dots {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .carousel-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--box-mid);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .carousel-dot.active { background: #555; border-color: #555; }
+  .carousel-arrows { display: flex; gap: 0.5rem; }
+  .carousel-arrow {
+    width: 34px; height: 34px;
+    background: var(--box-mid);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    cursor: pointer;
+    user-select: none;
+  }
+  .carousel-arrow:hover { background: var(--box-dark); }
+  .carousel-hint {
+    font-size: 0.7rem;
+    color: var(--label-color);
+    font-style: italic;
+  }
+  /* At ≤900px show 2 cards, at ≤600px show 1 */
+  @media (max-width: 900px) {
+    .manual-card { flex: 0 0 calc(50% - 0.625rem); }
+  }
+  @media (max-width: 600px) {
+    .manual-card { flex: 0 0 100%; }
+  }
+
+  /* ── HOW TO OBTAIN ── */
+  .obtain-block {
+    background: var(--box-white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 2rem;
+  }
+  .obtain-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .centre-finder-placeholder {
+    background: var(--box-light);
+    border: 2px dashed var(--border);
+    padding: 1.75rem;
+    text-align: center;
+  }
+  .centre-finder-placeholder .wf-label { display: block; margin: 0 auto 0.75rem; text-align: center; }
+  .centre-finder-field {
+    background: var(--box-white);
+    border: 1px solid var(--border);
+    height: 36px;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+    color: var(--label-color);
+  }
+  .centre-finder-btn {
+    width: 100%;
+    background: var(--box-mid);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    padding: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+  }
+
+  /* ── TRUST STRIP ── */
+  .trust-strip {
+    background: var(--box-light);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem;
+  }
+  .trust-strip-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--box-dark);
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--label-color);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .icon-strip-inner { grid-template-columns: 1fr 1fr; }
+    .obtain-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-logo">LCL Awards</div>
+  <div class="nav-links">
+    <a href="#">Learner Zone</a>
+    <a href="#">Centre Zone</a>
+    <a href="#">Qualifications</a>
+    <a href="#">Contact Us</a>
+    <a href="#">About Us</a>
+    <a href="#">News</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="wf-badge">Gas Safety Training Manuals</div>
+    <h1 class="hero-title">Training Support<br>Materials</h1>
+    <p class="hero-subtitle">LCL Awards produces a series of Gas Safety Training Manuals designed to support learners preparing for ACS assessments and centres delivering regulated gas qualifications. Each publication aligns with current industry guidance and reflects the knowledge required for safe installation, commissioning and servicing of gas appliances and systems.</p>
+    <div class="wf-ctas">
+      <a href="#" class="wf-btn-primary">Find an Approved Centre</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ICON STRIP ══ -->
+<div class="icon-strip">
+  <div class="icon-strip-inner">
+    <div class="icon-item">
+      <div class="icon-placeholder">Icon</div>
+      <div class="icon-label">ACS Assessment Preparation</div>
+    </div>
+    <div class="icon-item">
+      <div class="icon-placeholder">Icon</div>
+      <div class="icon-label">Training Delivery Support</div>
+    </div>
+    <div class="icon-item">
+      <div class="icon-placeholder">Icon</div>
+      <div class="icon-label">Technical Reference</div>
+    </div>
+    <div class="icon-item">
+      <div class="icon-placeholder">Icon</div>
+      <div class="icon-label">Professional Development</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUPPORTING COPY SECTION ══ -->
+<section class="section section--alt">
+  <div class="section-inner">
+    <div class="section-label-wf">Supporting Assessment, Training and Professional Practice</div>
+    <h2 class="wf-h2">Built for Every Stage of Your Development</h2>
+    <p class="wf-body">The LCL Awards manual series is structured to support engineers at every stage of their professional development. For learners, the manuals provide focused preparation for ACS assessments and Managed Learning Programmes. For centres, they help deliver consistent and technically aligned training. For qualified engineers, they serve as a practical technical reference that can be used on site when checking installation requirements, safety procedures or compliance obligations.</p>
+    <p class="wf-body">Manuals are not sold directly by LCL Awards; they are available through LCL Awards Approved Centres and are typically provided alongside training programmes or refresher assessments.</p>
+  </div>
+</section>
+
+<hr style="border: none; border-top: 1px solid var(--border);">
+
+<!-- ══ MANUAL CAROUSEL ══ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label-wf">Our Gas Safety Training Manual Series</div>
+    <h2 class="wf-h2">Gas Safety Training Manuals</h2>
+    <p class="section-lead-wf">Each manual in the LCL Awards series is aligned with a specific sector or gas discipline. Select a manual below to view full details, specifications and the ACS assessments it supports.</p>
+
+    <div class="carousel-annotation">Dynamic Grid Component — "Manual Cards" — reusable component pulling in: image, title, summary, qualification tags, internal link. Swipeable on mobile.</div>
+
+    <div class="carousel-outer">
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="manualTrack">
+
+          <div class="manual-card">
+            <div class="manual-card-img">Manual Cover<br>Image</div>
+            <div class="manual-card-body">
+              <div class="manual-card-title">Domestic Gas Safety Manual</div>
+              <p class="manual-card-desc">Supports engineers undertaking core domestic gas training and appliance assessments, including boilers, cookers, gas fires, meters and water heaters. Follows the domestic ACS syllabus.</p>
+              <div class="wf-tags">
+                <span class="wf-tag">CCN1</span>
+                <span class="wf-tag">CENWAT</span>
+                <span class="wf-tag">CKR1</span>
+                <span class="wf-tag">HTR1</span>
+                <span class="wf-tag">MET1</span>
+                <span class="wf-tag">CPA1</span>
+              </div>
+              <a href="#" class="manual-card-cta">View details →</a>
+            </div>
+          </div>
+
+          <div class="manual-card">
+            <div class="manual-card-img">Manual Cover<br>Image</div>
+            <div class="manual-card-body">
+              <div class="manual-card-title">Commercial Heating Gas Safety Manual</div>
+              <p class="manual-card-desc">For engineers working in non-domestic installations and commercial plant environments. Covers commercial pipework, strength testing, purging and commissioning.</p>
+              <div class="wf-tags">
+                <span class="wf-tag">COCN1</span>
+                <span class="wf-tag">ICPN1</span>
+                <span class="wf-tag">TPCP1</span>
+                <span class="wf-tag">CIGA1</span>
+                <span class="wf-tag">CDGA1</span>
+              </div>
+              <a href="#" class="manual-card-cta">View details →</a>
+            </div>
+          </div>
+
+          <div class="manual-card">
+            <div class="manual-card-img">Manual Cover<br>Image</div>
+            <div class="manual-card-body">
+              <div class="manual-card-title">Commercial Catering Gas Safety Manual</div>
+              <p class="manual-card-desc">Focuses on gas-fired catering appliances and commercial kitchen environments, including ventilation, extraction systems and interlocks.</p>
+              <div class="wf-tags">
+                <span class="wf-tag">CCCN1</span>
+                <span class="wf-tag">COMCAT 1–5</span>
+              </div>
+              <a href="#" class="manual-card-cta">View details →</a>
+            </div>
+          </div>
+
+          <div class="manual-card">
+            <div class="manual-card-img">Manual Cover<br>Image</div>
+            <div class="manual-card-body">
+              <div class="manual-card-title">LPG Gas Safety Manual</div>
+              <p class="manual-card-desc">Addresses LPG systems in permanent dwellings, park homes, leisure accommodation and marine installations. Covers storage, regulators and ventilation.</p>
+              <div class="wf-tags">
+                <span class="wf-tag">CCLP1</span>
+                <span class="wf-tag">CoNGLP1</span>
+                <span class="wf-tag">LPG Appliance Categories</span>
+              </div>
+              <a href="#" class="manual-card-cta">View details →</a>
+            </div>
+          </div>
+
+          <div class="manual-card">
+            <div class="manual-card-img">Manual Cover<br>Image</div>
+            <div class="manual-card-body">
+              <div class="manual-card-title">Gas Safety Awareness Manual</div>
+              <p class="manual-card-desc">Supports learners and property professionals who need to recognise gas safety risks and understand legal responsibilities in residential premises.</p>
+              <div class="wf-tags">
+                <span class="wf-tag">Gas Safety Awareness (RQF)</span>
+              </div>
+              <a href="#" class="manual-card-cta">View details →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="carousel-controls">
+        <span class="carousel-hint">← Swipe or drag to browse on mobile</span>
+        <div class="carousel-dots" id="manualDots"></div>
+        <div class="carousel-arrows">
+          <div class="carousel-arrow" id="manualPrev">&#8592;</div>
+          <div class="carousel-arrow" id="manualNext">&#8594;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  (function() {
+    const track = document.getElementById('manualTrack');
+    const dotsEl = document.getElementById('manualDots');
+    const cards = track.querySelectorAll('.manual-card');
+    let current = 0;
+
+    function visibleCount() {
+      return window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
+    }
+    function totalSlides() {
+      return Math.ceil(cards.length / visibleCount());
+    }
+    function buildDots() {
+      dotsEl.innerHTML = '';
+      for (let i = 0; i < totalSlides(); i++) {
+        const d = document.createElement('div');
+        d.className = 'carousel-dot' + (i === current ? ' active' : '');
+        d.addEventListener('click', () => goTo(i));
+        dotsEl.appendChild(d);
+      }
+    }
+    function goTo(idx) {
+      const total = totalSlides();
+      current = Math.max(0, Math.min(idx, total - 1));
+      const vc = visibleCount();
+      const gap = 20;
+      const cardW = (track.parentElement.offsetWidth - gap * (vc - 1)) / vc;
+      track.style.transform = `translateX(-${current * vc * (cardW + gap)}px)`;
+      buildDots();
+    }
+    document.getElementById('manualPrev').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('manualNext').addEventListener('click', () => goTo(current + 1));
+    window.addEventListener('resize', () => { current = 0; goTo(0); });
+
+    // Touch / drag swipe
+    let startX = 0, isDragging = false;
+    track.addEventListener('mousedown', e => { startX = e.clientX; isDragging = true; });
+    track.addEventListener('mousemove', e => { if (isDragging) e.preventDefault(); });
+    track.addEventListener('mouseup', e => {
+      if (!isDragging) return;
+      isDragging = false;
+      const diff = e.clientX - startX;
+      if (Math.abs(diff) > 40) goTo(diff < 0 ? current + 1 : current - 1);
+    });
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].clientX - startX;
+      if (Math.abs(diff) > 40) goTo(diff < 0 ? current + 1 : current - 1);
+    });
+
+    buildDots();
+  })();
+</script>
+
+<!-- ══ TRUST / INDUSTRY ALIGNED ══ -->
+<section class="trust-strip">
+  <div class="trust-strip-inner">
+    <div class="section-label-wf">Industry-Aligned and Trusted Across the UK</div>
+    <h2 class="wf-h2">Aligned With Current Industry Standards</h2>
+    <p class="wf-body" style="max-width: 720px;">The LCL Awards Gas Safety Training Manual series reflects current industry standards and regulatory requirements. The content is aligned with relevant British Standards, IGEM procedures and the Gas Safety (Installation and Use) Regulations, ensuring that learners and engineers are supported with technically consistent and professionally developed material.</p>
+    <p class="wf-body" style="max-width: 720px;">Used by training providers and engineers across the UK, the manuals are designed to reinforce both assessment success and safe professional practice.</p>
+  </div>
+</section>
+
+<!-- ══ HOW TO OBTAIN ══ -->
+<section class="obtain-block">
+  <div class="obtain-inner">
+    <div>
+      <div class="section-label-wf">How to Obtain an LCL Awards Manual</div>
+      <h2 class="wf-h2">Available Through Approved Centres</h2>
+      <p class="wf-body">LCL Awards manuals are supplied exclusively through Approved Training Centres. In most cases, the appropriate manual is recommended or provided as part of a course or assessment programme. If you are preparing for training or an ACS reassessment, an Approved Centre will be able to confirm which publication is suitable and advise on availability.</p>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem;">
+        <a href="#" class="wf-btn-primary">Find an Approved Centre Near You</a>
+        <a href="#" class="wf-btn-secondary">View LCL Awards Qualifications</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  &copy; 2025 LCL Awards. All rights reserved. | Training materials supplied via Approved Centres only.
+</footer>
+
+</body>
+</html>
